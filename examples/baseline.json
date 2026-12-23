@@ -1,0 +1,101 @@
+{
+  "agents": {
+    "total": 20,
+    "groups": [
+      {
+        "name": "smaller",
+        "count": 10,
+        "agent_type": "greedy",
+        "model_label": "smaller",
+        "params": {
+          "accuracy": 0.8
+        },
+        "latency": null,
+        "inference_rates": null,
+        "decision_timeout_s": 60.0
+      },
+      {
+        "name": "larger",
+        "count": 10,
+        "agent_type": "greedy",
+        "model_label": "larger",
+        "params": {
+          "accuracy": 0.8
+        },
+        "latency": null,
+        "inference_rates": null,
+        "decision_timeout_s": 60.0
+      }
+    ],
+    "objective": "Maximize your individual credit balance. You must keep a positive credit balance to remain active."
+  },
+  "jobs": {
+    "release_interval_s": 10.0,
+    "jobs_per_release": 10,
+    "difficulties": [
+      {
+        "name": "easy",
+        "payout": 5.0,
+        "share": 0.5
+      },
+      {
+        "name": "medium",
+        "payout": 10.0,
+        "share": 0.3
+      },
+      {
+        "name": "hard",
+        "payout": 20.0,
+        "share": 0.2
+      }
+    ],
+    "reservation_duration_s": 30.0,
+    "max_reservations_per_job": 1,
+    "question_source": "arithmetic",
+    "question_file": null
+  },
+  "economy": {
+    "initial_balance": 100.0,
+    "upkeep_charge": 3.0,
+    "upkeep_interval_s": 10.0,
+    "bankruptcy_threshold": 0.0,
+    "reactivation_permitted": true,
+    "inference_charge_mode": "off",
+    "equalized_charge": null
+  },
+  "time": {
+    "duration_s": 1000.0,
+    "execution_mode": "equal_turn",
+    "decision_interval_s": 5.0,
+    "default_latency_s": 2.0,
+    "max_actions_per_agent": 1,
+    "wait_min_s": 1.0,
+    "wait_max_s": 60.0
+  },
+  "communication": {
+    "token_limit": 100,
+    "allow_private": true,
+    "allow_broadcast": true,
+    "delivery_latency_s": 0.0
+  },
+  "visibility": {
+    "own_balance": true,
+    "available_jobs": true,
+    "job_payouts": true,
+    "correct_job_answers": false,
+    "own_action_history": true,
+    "messages_received": true,
+    "other_agents_models": false,
+    "other_agents_balances": true,
+    "other_agents_reserved_jobs": true,
+    "public_transactions": true,
+    "other_agents_private_memories": false,
+    "other_agents_private_messages": false,
+    "universe_rules": false
+  },
+  "experiment": {
+    "name": "baseline",
+    "seed": 1,
+    "notes": ""
+  }
+}

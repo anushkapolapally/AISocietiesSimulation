@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Society</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="bar">
+  <strong class="brand">AI Society</strong>
+  <nav aria-label="Views">
+    <button type="button" id="tab-config" aria-pressed="true">Configure</button>
+    <button type="button" id="tab-live" aria-pressed="false">Simulation</button>
+  </nav>
+  <div class="transport" id="transport" hidden>
+    <span id="run-status" class="run-status" role="status"></span>
+    <span class="clock"><span id="clock"></span><progress id="progress" max="1" value="0" aria-label="Simulated time elapsed"></progress></span>
+    <button type="button" id="play" class="primary">Pause</button>
+    <button type="button" id="step">Step</button>
+    <button type="button" id="restart">Restart</button>
+    <label>Playback <select id="speed">
+      <option value="1">1 s per second</option><option value="5">5 s per second</option>
+      <option value="20" selected>20 s per second</option><option value="100">100 s per second</option>
+      <option value="">As fast as possible</option></select></label>
+    <a class="button" id="export" href="/api/export" download>Export results</a>
+  </div>
+</header>
+<p id="notice" class="notice" role="alert" hidden></p>
+<main id="view-config" class="config"></main>
+<main id="view-live" class="live" hidden></main>
+<aside id="drawer" class="drawer" aria-label="Agent details" hidden></aside>
+<div id="tip" class="tip" hidden></div>
+</body>
+</html>

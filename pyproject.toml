@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-society"
+version = "1.0.0"
+description = "Multi-agent economic simulation with pluggable agent controllers"
+requires-python = ">=3.11"
+dependencies = ["pydantic>=2.7"]
+
+[project.optional-dependencies]
+ui = ["fastapi>=0.110", "uvicorn[standard]>=0.29"]
+dev = ["pytest>=8", "httpx>=0.27", "ai-society[ui]"]
+
+[tool.setuptools]
+packages = ["interfaces", "harness", "agents", "config", "engine", "runner", "server", "ui"]
+
+[tool.setuptools.package-data]
+ui = ["*.html", "*.css", "*.js"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
